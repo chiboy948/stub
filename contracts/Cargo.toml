@@ -1,0 +1,25 @@
+[package]
+name = "stub-ticket-registry"
+version = "0.1.0"
+edition = "2021"
+description = "Stub TicketRegistry — a Soroban registry for event tickets as Stellar assets: the issuer issues tickets, resale is capped at face value, only the current holder can transfer, the issuer can revoke, and any ticket can be verified at the door."
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = false
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
