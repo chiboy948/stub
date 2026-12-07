@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Stub issues event tickets as Stellar assets with anti-scalping rules built in: resale capped at face value, transfers only to verified buyers, and every ticket verifiable at the door against the chain.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Stub — Real Tickets. No Scalpers. On Stellar.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="sitehead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Stub — home">
+      <img src="assets/logo.svg" alt="Stub" width="148" height="40">
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#verify">Verify a ticket</a>
+      <a href="#events">Events</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#verify">Verify a ticket</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Tickets as Stellar assets · Anti-scalping built in</p>
+      <h1>REAL TICKETS.<br>NO SCALPERS.<br><span class="h1-accent">THE CHAIN DECIDES.</span></h1>
+      <p class="lede">Stub issues every ticket as a Stellar asset with the rules baked in: resale capped at face value, transfers only to verified buyers, and every ticket checked against the ledger at the door. A fake ticket can&rsquo;t get in — because the chain is the source of truth.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#verify">Verify a ticket</a>
+        <a class="hlink" href="#events">See what&rsquo;s on &rsaquo;</a>
+      </div>
+      <p class="hero-note">No wallet needed to check a ticket. The verifier below runs against a demo registry on this page — real verification reads the Stellar ledger.</p>
+    </div>
+    <div class="hero-card" aria-label="A ticket at a glance">
+      <div class="hero-ticket">
+        <div class="ht-top">
+          <span class="ht-event">NEON STATIC</span>
+          <span class="ht-date">FRI 19 JUN · 20:00</span>
+        </div>
+        <p class="ht-venue">The Foundry — Warehouse 3, Chicago</p>
+        <div class="ht-row">
+          <div><span class="ht-label">Tier</span><strong>General</strong></div>
+          <div><span class="ht-label">Face value</span><strong>45 XLM</strong></div>
+          <div><span class="ht-label">Resale cap</span><strong>45 XLM</strong></div>
+        </div>
+        <div class="ht-perf" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ht-bottom">
+          <span class="ht-id">STB-2026-00417</span>
+          <span class="badge badge-ok">Verified on-chain</span>
+        </div>
+      </div>
+      <p class="hero-card-foot">Illustrative example — a real Stub ticket carries the same fields, issued as a Stellar asset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><strong>Resale capped at face value</strong>The rule is in the asset. Nobody flips a ticket for double.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.8-3.6 3.2-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8.5l2 2 3.5-4"/></svg>
+      <span><strong>Verified buyers only</strong>Tickets move only to buyers the organiser has approved.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <span><strong>Checked at the door</strong>Door staff verify the ticket against the ledger in seconds.</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKET VERIFIER -->
+<section class="section section-dark" id="verify">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker-light">Verify a ticket</p>
+      <h2>IS THIS TICKET REAL?</h2>
+      <p class="sub">Paste a ticket ID or a Stellar address. Stub checks the registry the way door staff check the ledger: holder, price, and status — and tells you exactly what to do next.</p>
+      <p class="demo-note"><strong>Demo registry.</strong> The tickets below are illustrative examples held on this page to demonstrate the checks. Real verification reads the Stellar ledger live; nothing here is a real transaction.</p>
+    </div>
+
+    <div class="verifier-grid">
+      <div class="card card-dark verifier-form-card">
+        <h3>Check a ticket</h3>
+        <p class="sub">Enter a ticket ID (for example <span class="mono">STB-2026-00417</span>) or the holder&rsquo;s Stellar address.</p>
+        <form id="verifyForm" novalidate>
+          <label for="verifyInput">Ticket ID or Stellar address</label>
+          <input id="verifyInput" class="mono" type="text" placeholder="STB-2026-00417 or G…" autocomplete="off" spellcheck="false">
+          <button class="btn btn-light btn-block" type="submit">Verify ticket</button>
+          <p class="errbox" id="verifyErr" role="alert" hidden></p>
+        </form>
+        <p class="sample-label">Try one of these:</p>
+        <div class="sample-chips">
+          <button type="button" class="chip" data-lookup="STB-2026-00417">STB-2026-00417 · valid</button>
+          <button type="button" class="chip" data-lookup="STB-2026-00931">STB-2026-00931 · above cap</button>
+          <button type="button" class="chip" data-lookup="STB-2026-00258">STB-2026-00258 · revoked</button>
+        </div>
+      </div>
+
+      <div class="card card-dark result-card" id="resultCard" aria-live="polite">
+        <div id="resultEmpty" class="result-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg>
+          <p>Your result will appear here.</p>
+          <p class="sub">Enter a ticket ID or address, or tap one of the samples — the checks run instantly.</p>
+        </div>
+        <div id="resultBody" hidden>
+          <div class="verdict" id="verdictBanner">
+            <span class="verdict-icon" id="verdictIcon" aria-hidden="true"></span>
+            <div>
+              <strong id="verdictTitle">VERIFIED</strong>
+              <span id="verdictSub">This ticket is good to go.</span>
+            </div>
+          </div>
+          <dl class="ticket-details" id="ticketDetails"></dl>
+          <h4>On-chain checks</h4>
+          <ul class="checks" id="checksList"></ul>
+          <div class="door-box" id="doorBox">
+            <h4>What door staff should do</h4>
+            <p id="doorText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Live events</p>
+      <h2>WHAT&rsquo;S ON — WITH THE CAP PRINTED ON EVERY TIER</h2>
+      <p class="sub">Every tier shows its face value and its resale cap. The cap is the face value: a ticket can never legally change hands on Stub for more than the fan paid for it.</p>
+    </div>
+
+    <div class="events-grid">
+      <article class="event-card">
+        <div class="event-media event-media-a" aria-hidden="true"><span>NEON<br>STATIC</span></div>
+        <div class="event-body">
+          <p class="event-date">FRI 19 JUN 2026 · 20:00</p>
+          <h3>Neon Static — live</h3>
+          <p class="event-venue">The Foundry, Warehouse 3 — Chicago</p>
+          <table class="tier-table">
+            <thead><tr><th>Tier</th><th>Price</th><th>Resale cap</th></tr></thead>
+            <tbody>
+              <tr><td>Early Bird</td><td>30 XLM</td><td>30 XLM</td></tr>
+              <tr><td>General</td><td>45 XLM</td><td>45 XLM</td></tr>
+              <tr><td>VIP</td><td>120 XLM</td><td>120 XLM</td></tr>
+            </tbody>
+          </table>
+          <p class="tier-note">VIP includes early entry and the mezzanine bar. Prices are illustrative list prices for these demo events.</p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-media event-media-b" aria-hidden="true"><span>HARBOUR<br>LIGHTS</span></div>
+        <div class="event-body">
+          <p class="event-date">SAT 11 JUL 2026 · 14:00</p>
+          <h3>Harbour Lights Festival</h3>
+          <p class="event-venue">Riverside Park, Main Stage — Milwaukee</p>
+          <table class="tier-table">
+            <thead><tr><th>Tier</th><th>Price</th><th>Resale cap</th></tr></thead>
+            <tbody>
+              <tr><td>Early Bird</td><td>40 XLM</td><td>40 XLM</td></tr>
+              <tr><td>General</td><td>60 XLM</td><td>60 XLM</td></tr>
+              <tr><td>VIP</td><td>25 USDC</td><td>25 USDC</td></tr>
+            </tbody>
+          </table>
+          <p class="tier-note">Two-day pass, all stages. VIP settles in USDC — same cap rule, same chain. Prices are illustrative list prices for these demo events.</p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-media event-media-c" aria-hidden="true"><span>CITY<br>DERBY</span></div>
+        <div class="event-body">
+          <p class="event-date">SUN 23 AUG 2026 · 17:30</p>
+          <h3>City Derby — Northside vs Rovers</h3>
+          <p class="event-venue">Union Ground — Chicago</p>
+          <table class="tier-table">
+            <thead><tr><th>Tier</th><th>Price</th><th>Resale cap</th></tr></thead>
+            <tbody>
+              <tr><td>Early Bird</td><td>18 XLM</td><td>18 XLM</td></tr>
+              <tr><td>General</td><td>25 XLM</td><td>25 XLM</td></tr>
+              <tr><td>VIP</td><td>80 XLM</td><td>80 XLM</td></tr>
+            </tbody>
+          </table>
+          <p class="tier-note">Match night under lights. VIP includes the supporters&rsquo; lounge. Prices are illustrative list prices for these demo events.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-tint" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>FROM THE BOX OFFICE TO THE DOOR IN FOUR MOVES</h2>
+      <p class="sub">No paper, no screenshots of a PDF, no &ldquo;trust me, it&rsquo;s real.&rdquo; The ticket is an asset, the rules travel with it, and the ledger settles every argument.</p>
+    </div>
+    <div class="howgrid">
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V7z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>
+        <span class="how-num">Step 1</span>
+        <h3>The organiser issues tickets</h3>
+        <p>Each event gets its own Stellar asset — one asset per tier, issued from the organiser&rsquo;s account. The supply is fixed at the venue&rsquo;s real capacity, so no extra tickets can ever appear.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.8-3.6 3.2-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 8.5l2 2 3.5-4"/></svg></span>
+        <span class="how-num">Step 2</span>
+        <h3>Fans buy — verified only</h3>
+        <p>A buyer is verified once, then the ticket is sent to their Stellar address. The organiser can see exactly who holds every ticket, at any moment, on the ledger.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <span class="how-num">Step 3</span>
+        <h3>Verified at the door</h3>
+        <p>Door staff look up the ticket ID or the holder&rsquo;s address. The ledger answers: holder matches, not revoked, resale within the cap. Green means in; anything else means stop.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15l2 2-2 2"/></svg></span>
+        <span class="how-num">Step 4</span>
+        <h3>Resale follows the rules</h3>
+        <p>Need to sell? The ticket can only move to another verified buyer, and never above face value. A scalper listing at double the price simply cannot complete — the transfer is blocked.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANISM / CONTRACTS -->
+<section class="section section-dark" id="contracts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker-light">How the mechanism works</p>
+      <h2>TICKETS ARE ASSETS. THE RULES ARE THE CONTRACT.</h2>
+      <p class="sub">Stub doesn&rsquo;t ask anyone to behave — it makes bad behaviour impossible to settle. Here is the mechanism, in three pieces.</p>
+    </div>
+
+    <div class="mech-grid">
+      <article class="mech-card">
+        <span class="mech-num">01</span>
+        <h3>Issued assets, fixed supply</h3>
+        <p>Each tier of each event is issued as a Stellar asset from the organiser&rsquo;s issuing account, with the supply locked to the venue&rsquo;s capacity. A ticket is a balance of that asset in the holder&rsquo;s wallet — there is nothing to photocopy and nothing to forge.</p>
+        <p class="mono-line"><span class="mono">issue_asset(event, tier, supply = capacity)</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">02</span>
+        <h3>Transfer rules, enforced on-chain</h3>
+        <p>Resale is routed through a Soroban contract (or the issuing account&rsquo;s authorisation rules) that checks two things before any transfer settles: the buyer is verified, and the price is at or below the tier&rsquo;s face value. A transfer that fails either check does not happen.</p>
+        <p class="mono-line"><span class="mono">transfer(ticket, buyer, price) — requires verified(buyer) &amp;&amp; price ≤ face_value</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">03</span>
+        <h3>Verification is a ledger read</h3>
+        <p>At the door, staff don&rsquo;t judge a printout — they read the ledger: does this address hold this asset, is it the ticket the organiser issued, and has it been revoked? The answer comes from the chain, not from the person holding the phone.</p>
+        <p class="mono-line"><span class="mono">verify(ticket_id) → holder, tier, status</span></p>
+      </article>
+    </div>
+
+    <div class="card card-dark assets-card">
+      <h3>The assets payments settle in</h3>
+      <p class="sub">Tickets are priced in XLM and USDC. Those two assets are settled through their Stellar Asset Contracts (SACs) — verified, deployed contracts you can inspect on Stellar Expert. The ticketing contract itself has not been deployed, so it is presented here as the mechanism above — never with an invented address.</p>
+      <div class="asset-table-wrap">
+        <table class="asset-table">
+          <thead><tr><th>Asset</th><th>Network</th><th>Stellar Asset Contract</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub assets-source">Sources: the Stellar Asset Contracts above are the canonical SAC deployments listed in Stellar&rsquo;s documentation and verifiable on <a href="https://stellar.expert" target="_blank" rel="noopener">Stellar Expert</a>. No other contract address appears on this page, because no other contract in this design has been deployed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2>QUESTIONS FANS ACTUALLY ASK</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>What stops scalpers, really?</summary>
+        <p>Two things, and neither one depends on anyone&rsquo;s goodwill. First, a ticket can only be resold at or below its face value — the transfer itself is blocked above the cap. Second, tickets can only move to verified buyers, so a bot farm can&rsquo;t stockpile them. A scalper can list a ticket for double the price; they just can&rsquo;t complete the sale.</p>
+      </details>
+      <details>
+        <summary>What if I lose my ticket — or my phone?</summary>
+        <p>Your ticket isn&rsquo;t the phone, it&rsquo;s a balance in your Stellar wallet. Recover your wallet with your recovery phrase and the ticket is still there, because the ledger never lost it. If you can&rsquo;t recover the wallet, the organiser can revoke the old ticket and reissue it to a new address you control — the old one stops verifying instantly.</p>
+      </details>
+      <details>
+        <summary>Can I give my ticket to a friend?</summary>
+        <p>Yes — that&rsquo;s a normal transfer, and it&rsquo;s free. Your friend needs a verified Stub account first; once they&rsquo;re verified, you send the ticket to their Stellar address. The organiser&rsquo;s records update automatically, so your friend&rsquo;s name is the one on the door list.</p>
+      </details>
+      <details>
+        <summary>What if I bought a ticket from someone and it turns out to be fake?</summary>
+        <p>That&rsquo;s exactly what the verifier is for — check any ticket before you pay, using the ticket ID or the seller&rsquo;s address. If it isn&rsquo;t in the registry, it isn&rsquo;t a ticket. And because real Stub tickets only change hands through the verified resale flow, a ticket sold to you outside that flow was never a valid transfer in the first place.</p>
+      </details>
+      <details>
+        <summary>Can I sell my ticket if I can&rsquo;t go?</summary>
+        <p>Yes, at face value or less, to another verified buyer. List it through Stub, the buyer pays, and the ticket moves on-chain. You get your money back (minus nothing — there&rsquo;s no scalper&rsquo;s margin to protect) and the buyer gets a ticket the door will accept.</p>
+      </details>
+      <details>
+        <summary>What does the door actually check?</summary>
+        <p>Three things, in seconds: that the ticket ID exists and was issued by the organiser, that the person presenting it is the holder on record, and that the ticket hasn&rsquo;t been revoked or resold above its cap. All three come from the ledger. A screenshot of a ticket proves nothing — the ledger check is the ticket.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="section cta-band">
+  <div class="wrap narrow cta-inner">
+    <h2>THE NIGHT BELONGS TO THE FANS WHO GOT THERE FIRST — NOT THE BOTS.</h2>
+    <p>Check a ticket, or put your event on the chain. Either way, the scalpers are out of business.</p>
+    <a class="btn btn-light" href="#verify">Verify a ticket</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img class="foot-logo" src="assets/logo.svg" alt="Stub" width="148" height="40">
+      <p>Built by Stub.</p>
+      <p class="foot-sub">Stub is part of the Stellar Soroban set — ten small sites exploring what Soroban can do on Stellar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="#how">How it works</a>
+      <a href="#verify">Verify a ticket</a>
+      <a href="#events">Events</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="foot-fine">Stub is an educational demonstration. The ticket registry on this page is a demo held in the browser — it is not the Stellar ledger, and no real transaction takes place here. Event names, dates, prices and resale caps on this page are illustrative. The Stellar Asset Contract addresses on this page are real and verifiable on Stellar Expert; the ticketing contract is described as a mechanism because it has not been deployed.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
