@@ -6,10 +6,6 @@ Tickets that can't be scalped. Stub turns event tickets into Stellar assets with
 
 Stub is an anti-scalping ticketing site for live events. The page does two things: a ticket verifier that takes a ticket ID or a Stellar address and tells door staff, in plain language, whether the ticket is valid — checking the holder, the resale price against the face-value cap, and whether it was revoked — and a live-events board with three events, their tiers, and the cap printed on every price. The rules behind the page live in a real Soroban contract, `stub-ticket-registry`: the organiser issues tickets, transfers are capped at face value, the issuer can revoke a ticket, and `verify` reports valid, above-cap, revoked, or not found. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet.
 
-<img src="frontend/assets/logo.svg" alt="Stub logo" width="200">
-
-Built by Stub.
-
 ## What it does
 
 - Ticket verifier: paste a ticket ID or a Stellar address and get a clear VERIFIED / NOT VERIFIED result with the ticket details, the on-chain checks that passed or failed (holder match, resale price vs face-value cap, revocation), and instructions for door staff
@@ -76,3 +72,5 @@ Copy `.env.example` to `.env` and fill in the values (network, Horizon and Sorob
 - Raincover
 - Encore
 - Mutual
+
+Built by Stub.
