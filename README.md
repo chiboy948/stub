@@ -30,7 +30,7 @@ This site is a multi-file static site — no build step, no server.
 1. On GitHub, open this repo → **Settings** → **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute or two, the site is live at `https://silver257-web.github.io/stellar-tickets/`.
+4. After a minute or two, the site is live at `https://silver257-web.github.io/stub/`.
 
 ### Vercel (free)
 
@@ -43,8 +43,8 @@ Drag the repo folder onto [app.netlify.com/drop](https://app.netlify.com/drop), 
 ## Run it locally
 
 ```bash
-git clone https://github.com/silver257-web/stellar-tickets.git
-cd stellar-tickets
+git clone https://github.com/silver257-web/stub.git
+cd stub
 python3 -m http.server 8000
 ```
 
